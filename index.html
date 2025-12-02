@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple E-Commerce Store</title>
+</head>
+
+<body>
+
+<h1>Simple Online Store</h1>
+<hr>
+
+<h2>Products</h2>
+
+<!-- PRODUCT LIST -->
+<div>
+    <h3>T-Shirt - ₹499</h3>
+    <button onclick="addToCart('T-Shirt',499)">Add to Cart</button>
+
+    <h3>Headphones - ₹999</h3>
+    <button onclick="addToCart('Headphones',999)">Add to Cart</button>
+
+    <h3>Handmade Bag - ₹799</h3>
+    <button onclick="addToCart('Handmade Bag',799)">Add to Cart</button>
+</div>
+
+<hr>
+
+<h2>Your Cart</h2>
+<div id="cart"></div>
+
+<h3>Total: ₹<span id="total">0</span></h3>
+
+<button onclick="checkout()">Proceed to Checkout</button>
+
+<hr>
+
+<h2>Checkout</h2>
+<form id="checkoutForm" style="display:none;">
+    <label>Name: </label>
+    <input type="text" required><br><br>
+
+    <label>Address: </label>
+    <input type="text" required><br><br>
+
+    <label>Phone: </label>
+    <input type="text" required><br><br>
+
+    <button type="submit">Place Order</button>
+</form>
+
+<script>
+    let cart = [];
+    let total = 0;
+
+    function addToCart(name, price) {
+        cart.push({name, price});
+        total += price;
+        displayCart();
+    }
+
+    function displayCart() {
+        let c = document.getElementById("cart");
+        c.innerHTML = "";
+
+        cart.forEach(item => {
+            c.innerHTML += item.name + " - ₹" + item.price + "<br>";
+        });
+
+        document.getElementById("total").innerText = total;
+    }
+
+    function checkout() {
+        document.getElementById("checkoutForm").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
